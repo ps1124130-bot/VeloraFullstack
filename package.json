@@ -1,0 +1,15 @@
+{
+  "name": "velora-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VELORA - Professional Event Decoration & Management Platform (MERN)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "node -e \"const { spawn } = require('child_process'); const s = spawn('npm', ['run', 'dev:server'], { stdio: 'inherit', shell: true }); const c = spawn('npm', ['run', 'dev:client'], { stdio: 'inherit', shell: true }); process.on('SIGINT', () => { s.kill(); c.kill(); process.exit(); });\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "test:server": "npm test --prefix server",
+    "build:client": "npm run build --prefix client"
+  }
+}
